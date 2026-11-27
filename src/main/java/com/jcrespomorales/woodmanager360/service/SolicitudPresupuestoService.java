@@ -11,26 +11,23 @@ import com.jcrespomorales.woodmanager360.repository.SolicitudPresupuestoReposito
 @Service
 public class SolicitudPresupuestoService {
 
-    private final SolicitudPresupuestoRepository repository;
+	private final SolicitudPresupuestoRepository repository;
 
-    public SolicitudPresupuestoService(
-            SolicitudPresupuestoRepository repository) {
+	public SolicitudPresupuestoService(SolicitudPresupuestoRepository repository) {
+		this.repository = repository;
+	}
 
-        this.repository = repository;
-    }
+	public List<SolicitudPresupuesto> obtenerTodas() {
+		return repository.findAll();
+	}
 
-    public List<SolicitudPresupuesto> obtenerTodas() {
-        return repository.findAll();
-    }
+	public SolicitudPresupuesto obtenerPorId(Long id) {
+		return repository.findById(id).orElseThrow(() -> new RuntimeException("Solicitud no encontrada"));
+	}
 
-    public SolicitudPresupuesto guardar(
-            SolicitudPresupuesto solicitud) {
-
-        solicitud.setFechaSolicitud(
-                LocalDateTime.now());
-
-        solicitud.setEstado("PENDIENTE");
-
-        return repository.save(solicitud);
-    }
+	public SolicitudPresupuesto guardar(SolicitudPresupuesto solicitud) {
+		solicitud.setFechaSolicitud(LocalDateTime.now());
+		solicitud.setEstado("PENDIENTE");
+		return repository.save(solicitud);
+	}
 }

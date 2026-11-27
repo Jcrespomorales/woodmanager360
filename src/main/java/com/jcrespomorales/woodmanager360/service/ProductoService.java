@@ -10,17 +10,22 @@ import com.jcrespomorales.woodmanager360.repository.ProductoRepository;
 @Service
 public class ProductoService {
 
-    private final ProductoRepository productoRepository;
+	private final ProductoRepository productoRepository;
 
-    public ProductoService(ProductoRepository productoRepository) {
-        this.productoRepository = productoRepository;
-    }
+	public ProductoService(ProductoRepository productoRepository) {
+		this.productoRepository = productoRepository;
+	}
 
-    public List<Producto> obtenerTodos() {
-        return productoRepository.findAll();
-    }
+	public List<Producto> obtenerTodos() {
+		return productoRepository.findAll();
+	}
 
-    public Producto guardar(Producto producto) {
-        return productoRepository.save(producto);
-    }
+	public Producto guardar(Producto producto) {
+		return productoRepository.save(producto);
+	}
+
+	public Producto obtenerPorId(Long id) {
+		return productoRepository.findById(id).orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+	}
+
 }

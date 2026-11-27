@@ -12,26 +12,24 @@ import com.jcrespomorales.woodmanager360.service.SolicitudPresupuestoService;
 @RequestMapping("/api/solicitudes")
 public class SolicitudPresupuestoController {
 
-    private final SolicitudPresupuestoService service;
+	private final SolicitudPresupuestoService service;
 
-    public SolicitudPresupuestoController(
-            SolicitudPresupuestoService service) {
+	public SolicitudPresupuestoController(SolicitudPresupuestoService service) {
+		this.service = service;
+	}
 
-        this.service = service;
-    }
+	@GetMapping
+	public ResponseEntity<List<SolicitudPresupuesto>> listar() {
+		return ResponseEntity.ok(service.obtenerTodas());
+	}
 
-    @GetMapping
-    public ResponseEntity<List<SolicitudPresupuesto>> listar() {
+	@GetMapping("/{id}")
+	public ResponseEntity<SolicitudPresupuesto> obtenerPorId(@PathVariable Long id) {
+		return ResponseEntity.ok(service.obtenerPorId(id));
+	}
 
-        return ResponseEntity.ok(
-                service.obtenerTodas());
-    }
-
-    @PostMapping
-    public ResponseEntity<SolicitudPresupuesto> crear(
-            @RequestBody SolicitudPresupuesto solicitud) {
-
-        return ResponseEntity.ok(
-                service.guardar(solicitud));
-    }
+	@PostMapping
+	public ResponseEntity<SolicitudPresupuesto> crear(@RequestBody SolicitudPresupuesto solicitud) {
+		return ResponseEntity.ok(service.guardar(solicitud));
+	}
 }

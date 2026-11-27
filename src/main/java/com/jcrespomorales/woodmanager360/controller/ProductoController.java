@@ -12,24 +12,24 @@ import com.jcrespomorales.woodmanager360.service.ProductoService;
 @RequestMapping("/api/productos")
 public class ProductoController {
 
-    private final ProductoService productoService;
+	private final ProductoService productoService;
 
-    public ProductoController(ProductoService productoService) {
-        this.productoService = productoService;
-    }
+	public ProductoController(ProductoService productoService) {
+		this.productoService = productoService;
+	}
 
-    @GetMapping
-    public ResponseEntity<List<Producto>> listar() {
+	@GetMapping
+	public ResponseEntity<List<Producto>> listar() {
+		return ResponseEntity.ok(productoService.obtenerTodos());
+	}
 
-        return ResponseEntity.ok(
-                productoService.obtenerTodos());
-    }
+	@GetMapping("/{id}")
+	public ResponseEntity<Producto> obtenerPorId(@PathVariable Long id) {
+		return ResponseEntity.ok(productoService.obtenerPorId(id));
+	}
 
-    @PostMapping
-    public ResponseEntity<Producto> crear(
-            @RequestBody Producto producto) {
-
-        return ResponseEntity.ok(
-                productoService.guardar(producto));
-    }
+	@PostMapping
+	public ResponseEntity<Producto> crear(@RequestBody Producto producto) {
+		return ResponseEntity.ok(productoService.guardar(producto));
+	}
 }
