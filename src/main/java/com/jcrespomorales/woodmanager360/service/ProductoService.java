@@ -1,4 +1,5 @@
 package com.jcrespomorales.woodmanager360.service;
+import com.jcrespomorales.woodmanager360.exception.RecursoNoEncontradoException;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class ProductoService {
 	}
 
 	public Producto obtenerPorId(Long id) {
-		return productoRepository.findById(id).orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+		return productoRepository.findById(id).orElseThrow(() -> new RecursoNoEncontradoException("Producto no encontrado"));
 	}
 
 }

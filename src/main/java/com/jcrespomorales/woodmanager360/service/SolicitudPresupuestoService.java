@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.jcrespomorales.woodmanager360.entity.SolicitudPresupuesto;
+import com.jcrespomorales.woodmanager360.exception.RecursoNoEncontradoException;
 import com.jcrespomorales.woodmanager360.repository.SolicitudPresupuestoRepository;
 
 @Service
@@ -22,7 +23,7 @@ public class SolicitudPresupuestoService {
 	}
 
 	public SolicitudPresupuesto obtenerPorId(Long id) {
-		return repository.findById(id).orElseThrow(() -> new RuntimeException("Solicitud no encontrada"));
+		return repository.findById(id).orElseThrow(() -> new RecursoNoEncontradoException("Solicitud no encontrada"));
 	}
 
 	public SolicitudPresupuesto guardar(SolicitudPresupuesto solicitud) {
