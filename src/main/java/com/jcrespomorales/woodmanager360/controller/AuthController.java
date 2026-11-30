@@ -1,6 +1,8 @@
 package com.jcrespomorales.woodmanager360.controller;
 
 import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
+
 import org.springframework.web.bind.annotation.*;
 
 import com.jcrespomorales.woodmanager360.dto.RegistroUsuarioDTO;
@@ -12,29 +14,25 @@ import com.jcrespomorales.woodmanager360.dto.LoginUsuarioDTO;
 @RequestMapping("/api/auth")
 public class AuthController {
 
-    private final UsuarioService usuarioService;
+	private final UsuarioService usuarioService;
 
-    public AuthController(UsuarioService usuarioService) {
-        this.usuarioService = usuarioService;
-    }
+	public AuthController(UsuarioService usuarioService) {
+		this.usuarioService = usuarioService;
+	}
 
-    @PostMapping("/register")
-    public ResponseEntity<Usuario> register(
-            @RequestBody RegistroUsuarioDTO dto) {
+	@PostMapping("/register")
+	public ResponseEntity<Usuario> register(@Valid @RequestBody RegistroUsuarioDTO dto) {
+		// Valida el payload de entrada y delega el alta de usuario a la capa de servicio.
+		Usuario usuario = usuarioService.registrarUsuario(dto);
 
-        Usuario usuario = usuarioService.registrarUsuario(dto);
+		return ResponseEntity.ok(usuario);
+	}
 
-        return ResponseEntity.ok(usuario);
-    }
-    
-    @PostMapping("/login")
-    public ResponseEntity<Usuario> login(
-            @RequestBody LoginUsuarioDTO dto) {
+	@PostMapping("/login")
+	public ResponseEntity<Usuario> login(@RequestBody LoginUsuarioDTO dto) {
+		// Autentica las credenciales en el servicio y devuelve los datos del usuario autenticado.
+		Usuario usuario = usuarioService.login(dto.getEmail(), dto.getPassword());
 
-        Usuario usuario = usuarioService.login(
-                dto.getEmail(),
-                dto.getPassword());
-
-        return ResponseEntity.ok(usuario);
-    }
+		return ResponseEntity.ok(usuario);
+	}
 }

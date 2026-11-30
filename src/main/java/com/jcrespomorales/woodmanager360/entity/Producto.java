@@ -1,6 +1,9 @@
 package com.jcrespomorales.woodmanager360.entity;
 
 import java.math.BigDecimal;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import jakarta.persistence.*;
 
@@ -12,13 +15,16 @@ public class Producto {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@NotBlank
+	@Size(min = 3, max = 150)
 	@Column(nullable = false, length = 150)
 	private String nombre;
 
 	@Column(columnDefinition = "TEXT")
 	private String descripcion;
 
-	@Column(name = "precio_orientativo")
+	@NotNull
+	@Column(name = "precio_orientativo", precision = 10, scale = 2)
 	private BigDecimal precioOrientativo;
 
 	@Column(name = "imagen_principal")
@@ -27,6 +33,7 @@ public class Producto {
 	@Column(nullable = false)
 	private Boolean activo = true;
 
+	@NotNull
 	@ManyToOne
 	@JoinColumn(name = "categoria_id")
 	private Categoria categoria;
@@ -35,7 +42,7 @@ public class Producto {
 	}
 
 	// Getters y Setters
-	
+
 	public Long getId() {
 		return id;
 	}

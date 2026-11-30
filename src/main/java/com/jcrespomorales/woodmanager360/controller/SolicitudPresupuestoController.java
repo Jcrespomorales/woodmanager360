@@ -2,11 +2,13 @@ package com.jcrespomorales.woodmanager360.controller;
 
 import java.util.List;
 
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.jcrespomorales.woodmanager360.entity.SolicitudPresupuesto;
 import com.jcrespomorales.woodmanager360.service.SolicitudPresupuestoService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/solicitudes")
@@ -29,7 +31,7 @@ public class SolicitudPresupuestoController {
 	}
 
 	@PostMapping
-	public ResponseEntity<SolicitudPresupuesto> crear(@RequestBody SolicitudPresupuesto solicitud) {
+	public ResponseEntity<SolicitudPresupuesto> crear(@Valid @RequestBody SolicitudPresupuesto solicitud) {
 		return ResponseEntity.ok(service.guardar(solicitud));
 	}
 }

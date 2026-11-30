@@ -4,6 +4,9 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "solicitudes_presupuesto")
@@ -13,10 +16,13 @@ public class SolicitudPresupuesto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
 
+    @NotBlank
+    @Size(min = 3, max = 100)
     @Column(nullable = false, length = 100)
     private String tipoTrabajo;
 
@@ -29,9 +35,12 @@ public class SolicitudPresupuesto {
     @Column(precision = 10, scale = 2)
     private BigDecimal fondo;
 
+    @Size(max = 100)
     @Column(length = 100)
     private String materialDeseado;
 
+    @NotBlank
+    @Size(min = 10, max = 1000)
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
