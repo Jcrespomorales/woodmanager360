@@ -29,9 +29,9 @@
 	</scm>
 	<properties>
 		<java.version>25</java.version>
-		
-<!-- Configuracion para que el archivo application.properties
-tenga una codificacion UTF-8 y sea compatible con Maven--> 
+
+		<!-- Configuracion para que el archivo application.properties
+tenga una codificacion UTF-8 y sea compatible con Maven-->
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
@@ -103,6 +103,16 @@ tenga una codificacion UTF-8 y sea compatible con Maven-->
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mockito</groupId>
+			<artifactId>mockito-core</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -146,6 +156,15 @@ tenga una codificacion UTF-8 y sea compatible con Maven-->
 						</configuration>
 					</execution>
 				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<configuration>
+					<argLine>
+						-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
+					</argLine>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
