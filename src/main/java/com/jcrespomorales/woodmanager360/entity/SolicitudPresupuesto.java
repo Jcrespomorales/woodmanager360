@@ -44,8 +44,9 @@ public class SolicitudPresupuesto {
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
-    @Column(length = 30)
-    private String estado = "PENDIENTE";
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 30)
+    private EstadoSolicitud estado = EstadoSolicitud.PENDIENTE;
 
     @Column(name = "fecha_solicitud")
     private LocalDateTime fechaSolicitud;
@@ -114,12 +115,12 @@ public class SolicitudPresupuesto {
 		this.descripcion = descripcion;
 	}
 
-	public String getEstado() {
-		return estado;
+	public EstadoSolicitud getEstado() {
+	    return estado;
 	}
 
-	public void setEstado(String estado) {
-		this.estado = estado;
+	public void setEstado(EstadoSolicitud estado) {
+	    this.estado = estado;
 	}
 
 	public LocalDateTime getFechaSolicitud() {
@@ -131,7 +132,6 @@ public class SolicitudPresupuesto {
 	}
     
 
-    // Getters y Setters
 
    
 }
